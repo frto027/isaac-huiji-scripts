@@ -1,0 +1,96 @@
+/* 在此添加开发时使用的样式。 */
+.mathjax-follower-bg{
+	text-align: right;
+	position: absolute;
+	padding:4px 8px;
+	background-color: rgb(51 51 51);
+	border-radius:4px;
+	border:solid 2px #145dcd;
+	color:black;
+	white-space:nowrap; /* 避免自动换行 */
+}
+.follower-hr-line{
+	border-color:#145dcd;
+	border-width:2px;
+}
+.mathjax-follower-text{
+	color:lightgray;
+}
+.follower-drag-and-drop{
+	padding:0;color:#678bee;
+}
+.follower-drag-and-drop:hover{
+	color:#7c9aec;
+}
+.follower-drag-and-drop > .fa-arrows{
+	cursor:move;
+}
+.follower-echart-show{
+	padding:0;color:#678bee;
+}
+.follower-echart-show:hover{
+	color:#7c9aec;
+}
+.follower-hide-all{
+	padding:0;color:#678bee;
+}
+.follower-hide-all:hover{
+	color:#7c9aec;
+}
+.follower-hide{
+	padding:0;color:#678bee;
+}
+.follower-hide:hover{
+	color:#7c9aec;
+}
+.mathjax-follower-echart{
+	width:400px;
+	height:200px;
+}
+
+.mathvar-hint{
+	white-space:nowrap;
+}
+.mathvar-input-container{
+    display: inline-block;
+    width: 120px;
+    height: 30px;
+    position: relative;
+    background-color: rgb(53, 53, 53);
+    border-radius: 8px;
+    margin: 0px 2px;
+    user-select: none;
+    vertical-align:middle;
+}
+.mathvar-text{
+	position: absolute; bottom: 2px; left: 6px; user-select: none;
+}
+.mathvar-percent {
+	height: 100%; background-color: rgba(132, 130, 137, 0.16); position: absolute; border-radius: 8px; user-select: none; width: 40.5%;
+}
+.mathvar-click{
+	position: absolute; inset: 0px;
+}
+.mathvar-lock-btn{
+	padding:0;width:12px;
+}
+.mathvar-lock-btn > .fa-unlock {
+	color:gray;
+}
+.mathvar-lock-btn > .fa-lock {
+	color:white;
+}
+.mathvar-help-btn{
+	padding:0;width:8px;
+}
+.mathvar-help-btn > .fa-question-circle-o {
+	color:gray;
+}
+/* 变量输入框上的随机按钮（随机状态） */
+.mathver-random-highlight{
+	color:#e3e3e3
+}
+/* 变量输入框上的随机按钮（手动输入值状态） */
+.mathver-random-default{
+	color:#757575
+}

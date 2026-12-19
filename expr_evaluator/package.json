@@ -2,13 +2,18 @@
   "name": "expr_evaluator",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "out/eval.js",
   "scripts": {
-    "build": "npx tsc"
+    "build": "webpack --mode production",
+    "dev": "webpack serve --mode development"
   },
   "author": "",
   "license": "ISC",
-  "dependencies": {
-    "typescript": "^5.6.3"
+  "devDependencies": {
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.6.3",
+    "webpack": "^5.105.4",
+    "webpack-cli": "^7.0.2",
+    "webpack-dev-server": "^5.2.3"
   }
 }
