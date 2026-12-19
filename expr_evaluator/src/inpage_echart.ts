@@ -70,15 +70,84 @@ class RadarGraph extends EchartGraph{
         if(!echarts || this.items.length === 0)
             return
 
-        const data = this.items.map(({expr})=>expr.result())
+        const groups = new Map<string, {color?:string; values:Map<string, number>}>()
+        const axes = new Set<string>()
+        const items = this.items.map(({name, color, expr})=>{
+            const separator = name.indexOf("|")
+            const seriesName = separator < 0 ? "" : name.slice(0, separator)
+            const itemName = name.slice(separator + 1)
+            const value = expr.result()
+            axes.add(itemName)
+
+            let group = groups.get(seriesName)
+            if(!group){
+                group = {values: new Map()}
+                groups.set(seriesName, group)
+            }
+            group.color ??= color
+            group.values.set(itemName, value)
+            return {name: itemName, color, value}
+        })
+
+        const axisNames = Array.from(axes)
+        const grouped = groups.size > 1 || !groups.has("")
+        const data = grouped ? Array.from(groups, ([name, {color, values}])=>({
+            name,
+            value: axisNames.map(axis=>values.get(axis) ?? NaN),
+            itemStyle: color ? {color} : undefined
+        })) : [{value: items.map(({value})=>value)}]
         const chart = this.chart ??= echarts.init(this.chart_elem, echart_theme)
         chart.setOption({
+            legend: {show: grouped, type: "scroll", bottom: 0, data: Array.from(groups.keys()).filter(name=>name !== "")},
             radar: {
-                indicator: this.items.map(({name, color})=>({name, color, min: 0, max: 10})),
+                indicator: grouped ? axisNames.map(name=>({name, min: 0, max: 10})) :
+                    items.map(({name, color})=>({name, color, min: 0, max: 10})),
                 axisTick: {show: false},
                 axisLabel: {show: false}
             },
-            series: [{type: "radar", data: [{value: data}]}]
+            series: [{type: "radar", data}]
+        })
+    }
+}
+
+class PieGraph extends EchartGraph{
+    private chart_elem:HTMLDivElement
+    private chart?:{setOption(option:object):void}
+    private readonly isRose:boolean
+
+    constructor(graph_elem:HTMLElement, maths:Element[]){
+        super(graph_elem, maths)
+        this.isRose = graph_elem.getAttribute("data-type") === "rose"
+        this.chart_elem = document.createElement("div")
+        this.chart_elem.className = "mathjaxcalc-echart-pie"
+        this.chart_elem.style.height = "300px"
+        if(this.items.length > 0)
+            graph_elem.append(this.chart_elem)
+    }
+
+    override calculate(){
+        const echarts = (window as any)["echarts"]
+        if(!echarts || this.items.length === 0)
+            return
+
+        const data = this.items.map(({name, color, expr})=>({
+            name,
+            value: expr.result(),
+            itemStyle: color ? {color} : undefined
+        })).filter(({value})=>Number.isFinite(value) && value > 0)
+
+        const chart = this.chart ??= echarts.init(this.chart_elem, echart_theme)
+        chart.setOption({
+            tooltip: {trigger: "item", renderMode: "richText"},
+            legend: {type: "scroll", bottom: 0},
+            series: [{
+                type: "pie",
+                radius: this.isRose ? ["15%", "75%"] : "50%",
+                roseType: this.isRose ? "area" : undefined,
+                itemStyle: this.isRose ? {borderRadius: 8} : undefined,
+                stillShowZeroSum: false,
+                data
+            }]
         })
     }
 }
@@ -236,6 +305,8 @@ class SunTreeGraph extends SunburstGraph{
 const Graphs:Record<string, typeof EchartGraph|undefined> = {
     __proto__:null,
     "radar":RadarGraph,
+    "pie":PieGraph,
+    "rose":PieGraph,
     "sunburst":SunburstGraph,
     "treemap":SunburstGraph,
     "suntree":SunTreeGraph
